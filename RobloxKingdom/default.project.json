@@ -1,0 +1,9 @@
+{
+  "name": "RobloxKingdom",
+  "servePort": 8000,
+  "partitions": {
+    "src": {
+      "path": "src"
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "name": "test-unit",
+  "version": "1.0.0",
+  "description": "단위 테스트 작성 및 실행 스킬",
+  "author": "Claude Code Skills",
+  "license": "MIT",
+
+  "activation": {
+    "commands": ["/test-unit", "/unit", "/ut"],
+    "patterns": ["*.test.ts", "*.spec.ts", "*.test.js", "*.spec.js"],
+    "keywords": ["unit test", "단위 테스트", "jest", "vitest", "mocha"]
+  },
+
+  "dependencies": {
+    "frameworks": ["vitest", "jest", "mocha"],
+    "required": ["typescript", "node"]
+  },
+
+  "agents": {
+    "test-generator": {
+      "file": "agents/test-generator.md",
+      "trigger": "테스트 생성 요청",
+      "model": "sonnet"
+    },
+    "mock-builder": {
+      "file": "agents/mock-builder.md",
+      "trigger": "모킹 필요",
+      "model": "haiku"
+    },
+    "coverage-analyzer": {
+      "file": "agents/coverage-analyzer.md",
+      "trigger": "커버리지 분석",
+      "model": "sonnet"
+    }
+  },
+
+  "hooks": {
+    "PreToolCall": [
+      {
+        "matcher": "Write:**/*.ts",
+        "command": "scripts/pre-test-check.sh",
+        "description": "테스트 대상 파일 검증"
+      }
+    ],
+    "PostToolCall": [
+      {
+        "matcher": "Write:**/*.test.ts",
+        "command": "npx vitest run --reporter=verbose",
+        "description": "테스트 자동 실행"
+      }
+    ],
+    "OnSkillComplete": [
+      {
+        "command": "scripts/coverage-report.sh",
+        "description": "커버리지 리포트 생성"
+      }
+    ]
+  },
+
+  "settings": {
+    "testFramework": "vitest",
+    "coverageThreshold": 80,
+    "watchMode": false,
+    "parallelTests": true,
+    "timeout": 30000,
+    "retries": 2
+  },
+
+  "templates": {
+    "unitTest": "templates/unit-test.ts.template",
+    "mockFactory": "templates/mock-factory.ts.template",
+    "testUtils": "templates/test-utils.ts.template"
+  },
+
+  "outputs": {
+    "reports": ["coverage/lcov-report/index.html", "reports/test-results.xml"],
+    "artifacts": ["coverage/", "reports/"]
+  }
+}

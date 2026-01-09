@@ -1,0 +1,69 @@
+/**
+ * Mock Factory Template
+ *
+ * 테스트용 목 데이터 팩토리
+ */
+
+import { faker } from '@faker-js/faker';
+
+/**
+ * ${ENTITY_NAME} 팩토리
+ */
+export const ${entityName}Factory = {
+  /**
+   * 단일 ${ENTITY_NAME} 생성
+   */
+  build: (overrides: Partial<${ENTITY_TYPE}> = {}): ${ENTITY_TYPE} => ({
+    id: faker.string.uuid(),
+    ${FACTORY_FIELDS}
+    createdAt: faker.date.past(),
+    updatedAt: faker.date.recent(),
+    ...overrides,
+  }),
+
+  /**
+   * ${ENTITY_NAME} 목록 생성
+   */
+  buildList: (count: number, overrides: Partial<${ENTITY_TYPE}> = []): ${ENTITY_TYPE}[] =>
+    Array.from({ length: count }, (_, index) =>
+      ${entityName}Factory.build(
+        Array.isArray(overrides) ? overrides[index] || {} : overrides
+      )
+    ),
+
+  /**
+   * 특정 상태의 ${ENTITY_NAME} 생성
+   */
+  buildWith${STATE_NAME}: (overrides: Partial<${ENTITY_TYPE}> = {}): ${ENTITY_TYPE} =>
+    ${entityName}Factory.build({
+      ${STATE_FIELDS}
+      ...overrides,
+    }),
+};
+
+/**
+ * Mock 서비스 생성
+ */
+export const create${ENTITY_NAME}ServiceMock = () => ({
+  findById: vi.fn().mockResolvedValue(${entityName}Factory.build()),
+  findAll: vi.fn().mockResolvedValue(${entityName}Factory.buildList(5)),
+  create: vi.fn().mockImplementation((data) =>
+    Promise.resolve(${entityName}Factory.build(data))
+  ),
+  update: vi.fn().mockImplementation((id, data) =>
+    Promise.resolve(${entityName}Factory.build({ id, ...data }))
+  ),
+  delete: vi.fn().mockResolvedValue(true),
+});
+
+/**
+ * Mock Repository 생성
+ */
+export const create${ENTITY_NAME}RepositoryMock = () => ({
+  find: vi.fn().mockResolvedValue(${entityName}Factory.buildList(5)),
+  findOne: vi.fn().mockResolvedValue(${entityName}Factory.build()),
+  save: vi.fn().mockImplementation((entity) =>
+    Promise.resolve({ ...entity, id: entity.id || faker.string.uuid() })
+  ),
+  delete: vi.fn().mockResolvedValue({ affected: 1 }),
+});

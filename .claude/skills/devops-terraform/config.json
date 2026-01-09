@@ -1,0 +1,76 @@
+{
+  "name": "devops-terraform",
+  "version": "1.0.0",
+  "description": "Terraform 인프라 프로비저닝 스킬",
+  "author": "Claude Code Skills",
+
+  "activation": {
+    "commands": ["/devops-terraform", "/terraform", "/tf", "/iac"],
+    "patterns": ["**/*.tf", "**/*.tfvars", "**/terraform.tfstate"],
+    "keywords": ["terraform", "infrastructure", "iac", "aws", "gcp", "azure", "hcl"]
+  },
+
+  "dependencies": {
+    "tools": ["terraform", "tflint", "tfsec", "infracost"],
+    "terraform": ">=1.5"
+  },
+
+  "agents": {
+    "module-generator": {
+      "file": "agents/module-generator.md",
+      "trigger": "모듈 생성",
+      "model": "sonnet"
+    },
+    "state-analyzer": {
+      "file": "agents/state-analyzer.md",
+      "trigger": "상태 분석",
+      "model": "sonnet"
+    },
+    "cost-estimator": {
+      "file": "agents/cost-estimator.md",
+      "trigger": "비용 추정",
+      "model": "haiku"
+    }
+  },
+
+  "hooks": {
+    "PostToolCall": [
+      {
+        "matcher": "Write:**/*.tf",
+        "command": "terraform fmt -check -recursive || true"
+      },
+      {
+        "matcher": "Write:**/*.tf",
+        "command": "tflint || true"
+      }
+    ],
+    "OnSkillComplete": [
+      {
+        "command": "scripts/validate-terraform.sh"
+      }
+    ]
+  },
+
+  "settings": {
+    "defaultProvider": "aws",
+    "defaultRegion": "ap-northeast-2",
+    "enableStateBackend": true,
+    "enableCostEstimation": true
+  },
+
+  "templates": {
+    "vpcModule": "templates/vpc-module.tf.template",
+    "eksModule": "templates/eks-module.tf.template",
+    "rdsModule": "templates/rds-module.tf.template",
+    "backend": "templates/backend.tf.template"
+  },
+
+  "outputs": {
+    "directories": [
+      "terraform/environments/dev",
+      "terraform/environments/staging",
+      "terraform/environments/production",
+      "terraform/modules"
+    ]
+  }
+}

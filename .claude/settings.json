@@ -1,0 +1,121 @@
+{
+  "model": "opus",
+  "permissions": {
+    "allow": [
+      "Bash(npm *)",
+      "Bash(npm install *)",
+      "Bash(npm i *)",
+      "Bash(npm run *)",
+      "Bash(npm test *)",
+      "Bash(npm exec *)",
+      "Bash(npx *)",
+      "Bash(pnpm *)",
+      "Bash(yarn *)",
+      "Bash(bun *)",
+      "Bash(pip install *)",
+      "Bash(pip3 install *)",
+      "Bash(pip *)",
+      "Bash(python -m pip *)",
+      "Bash(python *)",
+      "Bash(python3 *)",
+      "Bash(node *)",
+      "Bash(ts-node *)",
+      "Bash(tsx *)",
+      "Bash(git *)",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "Bash(mkdir *)",
+      "Bash(cp *)",
+      "Bash(mv *)",
+      "Bash(rm *)",
+      "Bash(touch *)",
+      "Bash(chmod *)",
+      "Bash(cat *)",
+      "Bash(ls *)",
+      "Bash(find *)",
+      "Bash(grep *)",
+      "Bash(sed *)",
+      "Bash(awk *)",
+      "Bash(rojo *)",
+      "Bash(wally *)",
+      "Bash(lune *)",
+      "Bash(selene *)",
+      "Bash(stylua *)",
+      "Bash(eslint *)",
+      "Bash(prettier *)",
+      "Bash(tsc *)",
+      "Bash(vitest *)",
+      "Bash(jest *)",
+      "Bash(playwright *)",
+      "Bash(brew install *)",
+      "Bash(brew upgrade *)",
+      "Bash(cargo install *)",
+      "Bash(cargo *)",
+      "Bash(go install *)",
+      "Bash(go *)",
+      "Bash(make *)",
+      "Bash(cmake *)",
+      "Bash(docker *)",
+      "Bash(docker-compose *)",
+      "Bash(pytest *)",
+      "Bash(luau *)",
+      "Bash(luau-lsp *)",
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep",
+      "mcp__sequential-thinking__*",
+      "mcp__context7__*",
+      "mcp__memory__*",
+      "mcp__filesystem__*"
+    ],
+    "deny": [
+      "Bash(rm -rf /)",
+      "Bash(rm -rf /*)",
+      "Bash(sudo rm -rf *)",
+      "Bash(:(){ :|:& };:)",
+      "Bash(> /dev/sda)",
+      "Bash(mkfs *)",
+      "Bash(dd if=/dev/zero *)",
+      "Bash(chmod 777 /*)"
+    ]
+  },
+  "hooks": {
+    "PreToolCall": [
+      {
+        "matcher": "Edit|Write",
+        "command": "echo '[Hook] 파일 변경 감지 - conductor 컨텍스트 유지'"
+      }
+    ],
+    "PostToolCall": [
+      {
+        "matcher": "Edit|Write",
+        "command": "echo '[Hook] 변경 완료 - code-reviewer 에이전트 권장'"
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "*",
+        "command": "echo '[Conductor] TDD 워크플로우 활성화'"
+      }
+    ]
+  },
+  "contextPaths": [
+    "conductor/workflow.md",
+    "conductor/tech-stack.md",
+    "conductor/code_styleguides/",
+    "conductor/tracks/",
+    ".claude/agents/",
+    ".claude/skills/conductor-tdd/",
+    ".claude/skills/multi-ai-collab/",
+    ".collab/"
+  ],
+  "env": {
+    "CONDUCTOR_TDD_MODE": "true",
+    "CONDUCTOR_COVERAGE_TARGET": "80",
+    "CONDUCTOR_AUTO_AGENTS": "true",
+    "AUTO_INSTALL": "true",
+    "AUTO_APPROVE": "true"
+  }
+}

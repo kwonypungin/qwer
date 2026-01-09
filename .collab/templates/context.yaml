@@ -1,0 +1,72 @@
+# 세션 컨텍스트 템플릿
+# 새 세션 시작 시 복사하여 사용
+
+session:
+  id: "dev_YYYYMMDD_HHMMSS"
+  started_at: ""
+  task: ""
+  status: "idle"  # idle, in_progress, completed, failed
+
+# 공유 컨텍스트 (모든 AI가 접근)
+shared_context:
+  # 원본 요청
+  original_request:
+    raw: ""
+    analyzed:
+      explicit: []
+      implicit: []
+      success_criteria: []
+
+  # 프로젝트 정보
+  project:
+    language: ""
+    framework: ""
+    database: ""
+    style_guide: "conductor/code_styleguides/"
+
+  # 결정 사항 (변경 불가)
+  decisions: []
+  # - id: "D001"
+  #   by: "architect"
+  #   decision: ""
+  #   rationale: ""
+  #   timestamp: ""
+
+  # 산출물
+  artifacts:
+    research: []
+    design: []
+    code: []
+    tests: []
+
+# AI별 컨텍스트
+agent_contexts:
+  researcher:
+    findings: []
+    sources: []
+  architect:
+    design_docs: []
+    review_notes: []
+  coder:
+    files_created: []
+    files_modified: []
+  runner:
+    test_results: []
+    lint_results: []
+
+# 히스토리
+history: []
+# - phase: ""
+#   agent: ""
+#   action: ""
+#   timestamp: ""
+#   summary: ""
+
+# 현재 상태
+current:
+  phase: "idle"  # idle, reflection, research, design, coding, testing, review, complete
+  agent: ""
+  iteration: 0
+  max_iterations: 3
+  waiting_for: null
+  blockers: []

@@ -1,0 +1,70 @@
+{
+  "name": "devops-ci",
+  "version": "1.0.0",
+  "description": "CI 파이프라인 설계 및 구성 스킬",
+  "author": "Claude Code Skills",
+
+  "activation": {
+    "commands": ["/devops-ci", "/ci", "/pipeline"],
+    "patterns": [".github/workflows/*.yml", ".gitlab-ci.yml", "Jenkinsfile"],
+    "keywords": ["ci", "continuous integration", "github actions", "gitlab ci", "pipeline"]
+  },
+
+  "dependencies": {
+    "platforms": ["github-actions", "gitlab-ci", "jenkins", "circleci"],
+    "tools": ["docker", "node", "pnpm"]
+  },
+
+  "agents": {
+    "pipeline-designer": {
+      "file": "agents/pipeline-designer.md",
+      "trigger": "파이프라인 설계",
+      "model": "sonnet"
+    },
+    "workflow-generator": {
+      "file": "agents/workflow-generator.md",
+      "trigger": "워크플로우 생성",
+      "model": "sonnet"
+    },
+    "cache-optimizer": {
+      "file": "agents/cache-optimizer.md",
+      "trigger": "캐시 최적화",
+      "model": "haiku"
+    }
+  },
+
+  "hooks": {
+    "PostToolCall": [
+      {
+        "matcher": "Write:**/.github/workflows/*.yml",
+        "command": "npx actionlint || true"
+      }
+    ],
+    "OnSkillComplete": [
+      {
+        "command": "scripts/validate-pipeline.sh"
+      }
+    ]
+  },
+
+  "settings": {
+    "defaultPlatform": "github-actions",
+    "nodeVersion": "20",
+    "packageManager": "pnpm",
+    "enableCache": true,
+    "parallelJobs": true
+  },
+
+  "templates": {
+    "githubActions": "templates/github-actions.yml.template",
+    "gitlabCI": "templates/gitlab-ci.yml.template",
+    "jenkinsfile": "templates/Jenkinsfile.template"
+  },
+
+  "outputs": {
+    "files": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/pr-check.yml"
+    ]
+  }
+}

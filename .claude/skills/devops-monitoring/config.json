@@ -1,0 +1,75 @@
+{
+  "name": "devops-monitoring",
+  "version": "1.0.0",
+  "description": "모니터링 및 옵저버빌리티 구성 스킬",
+  "author": "Claude Code Skills",
+
+  "activation": {
+    "commands": ["/devops-monitoring", "/monitoring", "/metrics", "/observability"],
+    "patterns": ["prometheus/**", "grafana/**", "alertmanager/**"],
+    "keywords": ["monitoring", "prometheus", "grafana", "metrics", "alerting", "observability"]
+  },
+
+  "dependencies": {
+    "tools": ["promtool", "amtool", "grafana-cli"],
+    "services": ["prometheus", "grafana", "alertmanager"]
+  },
+
+  "agents": {
+    "metrics-collector": {
+      "file": "agents/metrics-collector.md",
+      "trigger": "메트릭 수집 설정",
+      "model": "sonnet"
+    },
+    "dashboard-builder": {
+      "file": "agents/dashboard-builder.md",
+      "trigger": "대시보드 생성",
+      "model": "sonnet"
+    },
+    "alert-designer": {
+      "file": "agents/alert-designer.md",
+      "trigger": "알림 설정",
+      "model": "haiku"
+    }
+  },
+
+  "hooks": {
+    "PostToolCall": [
+      {
+        "matcher": "Write:**/prometheus/*.yml",
+        "command": "promtool check config $(cat) || true"
+      },
+      {
+        "matcher": "Write:**/rules/*.yml",
+        "command": "promtool check rules $(cat) || true"
+      }
+    ],
+    "OnSkillComplete": [
+      {
+        "command": "scripts/validate-monitoring.sh"
+      }
+    ]
+  },
+
+  "settings": {
+    "defaultStack": "prometheus-grafana",
+    "scrapeInterval": "15s",
+    "retentionDays": 15,
+    "enableAlertmanager": true
+  },
+
+  "templates": {
+    "prometheus": "templates/prometheus.yml.template",
+    "alertRules": "templates/alert-rules.yml.template",
+    "dashboard": "templates/grafana-dashboard.json.template"
+  },
+
+  "outputs": {
+    "directories": [
+      "prometheus",
+      "prometheus/rules",
+      "grafana/dashboards",
+      "alertmanager"
+    ]
+  }
+}
